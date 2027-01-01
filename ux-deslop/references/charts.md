@@ -46,7 +46,7 @@ Label, number, one supporting line, and optionally a small graphic. One metric e
 
 ## Tables
 
-Put the table on a panel with a quiet header row, sentence case, on a slightly different surface. Inside it: hairline rows, 32 to 40px tall for data people scan, taller only when a row holds two lines. Faint banding helps past about ten rows. First column strong and linked, numbers right-aligned with tabular figures.
+Style a table by what it is for. A ranking can be filled rows with the top places brighter and the leader larger. A plain list needs only hairlines. A wide grid of numbers can have a frame, faint banding and a pinned first column. Rows of 44 to 52px suit most of them; only the wide grid should be tighter. Header row quiet, sentence case. First column strong and linked, numbers right-aligned with tabular figures.
 
 - **Mind the gap.** In a wide table with two or three columns, the number ends up far from its name. Put a bar between them, or make the table narrower.
 - **Show groups.** When several rows belong to one thing, rule between the groups rather than between every row.

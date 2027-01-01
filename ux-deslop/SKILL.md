@@ -56,7 +56,7 @@ Sort what you find:
 
 Keep the product's brand color, logo and icon set. If the only candidate is the slop itself (a purple gradient, say), choose one calm accent that suits the subject and say you did. If it has a real design system, apply the rules below through it.
 
-**First write down what already works, and keep it.** Most pages get some of this right: panels that separate one section from the next, a color per category, a tinted podium, a live indicator, compact rows. Those are how people find things. Removing them along with the clutter is the most common way this job goes wrong: the page looks tidy in a thumbnail and nobody can scan it.
+**First write down what already works, and keep it.** Most pages get some of this right: surfaces that separate one section from the next, a color per category, a tinted podium, a live indicator. Those are how people find things. Removing them along with the clutter is the most common way this job goes wrong: the page looks tidy in a thumbnail and nobody can scan it.
 
 Then name what is wrong. The usual signs:
 
@@ -80,13 +80,14 @@ The order matters: color can't rescue bad spacing, and type looks wrong in a bro
 
 ### Depth
 
-Flat is not the goal. Scannable is. Use three levels: the page, a panel on it, and a strip or control inside the panel.
+The goal is hierarchy, and there are two ways to lose it. Strip every surface and the page blends together. Put every section in the same bordered panel and it blends together again, only busier. Both fail because everything has the same weight.
 
-- **Data gets a panel.** Tables, charts, forms, settings and groups of stats each sit on a surface visibly different from the page, with a header strip. Hairline rows go inside it. On a dark theme a hairline alone is nearly invisible, so the surface has to do the work.
-- **Prose doesn't.** Marketing copy, intros and short lists can sit on the page.
-- **Never a panel in a panel.** That is the box to remove.
-- **Something leads.** On each screen one thing should be clearly first, by size, surface or color. If everything has the same weight, the page has no starting point.
-- **Keep the density.** People who use a page daily want rows on screen. Don't make tables taller than they were without a reason.
+- **One thing leads.** Before styling a screen, write down what someone opens it for: who is winning, what needs approving, whether the job ran. Make that clearly the biggest or brightest thing. Then pick what comes second. Everything else steps back.
+- **Different content looks different.** Someone should know what they are looking at before reading a word. A ranking can be a stack of filled rows with the top places brighter. A plain list can be hairlines on the page. A form can be one soft fill. A dense grid can have a frame. A dangerous action can have a red tint. If a table, a chart and a form all wear the same box, start again.
+- **Charts sit on the page.** Axes already give them an edge. Don't put a box around one unless it sits among other tiles.
+- **Separate with the lightest thing that works:** space first, then a bigger heading, then a fill, then a border. Seldom two at once, and never a panel in a panel.
+- **Let rows breathe.** 44 to 52px suits most lists. Go tighter only for grids people compare across dozens of rows, and never to fit more on a screenshot.
+- **On dark themes** a hairline can be nearly invisible. Use a fill or more space, rather than a border on everything.
 
 Put shared pieces in a few files (page head, stat, section, table, charts) and have every page use them. Near-identical pages usually mean copied code: merge them, or the next change will miss one.
 
@@ -96,15 +97,15 @@ Old global CSS often overrides a new theme without any error. If a change doesn'
 
 Restyle one data-heavy page and one light page, show the user both, and only then roll out. A shared stylesheet reaches pages you never opened, and the rules that suit a landing page flatten an admin screen. Before finishing, list every page type that loads it (settings, admin, logged-in, customer-facing, error pages) and look at each.
 
-If the user says it is too much or too little, move part of the way. Jumping to the opposite extreme costs another round.
+If the user says it is too much or too little, move part of the way. Jumping to the opposite extreme costs another round. Fix the page they named first, and show them that page before you publish or roll it out, even if earlier rounds were approved.
 
 ## 5. Look, then fix
 
 Screenshot the result and read it closely. Expect two or three rounds; the first render is never right. Check:
 
 - [ ] Every item from the inventory is present with the same value, or listed as removed
-- [ ] **Squint test:** shrink the screenshot to a quarter of its size. You can still count the sections and point at the most important one. If it reads as one grey sheet, it is too flat: put surfaces back
-- [ ] Each section is as easy to find as it was before, and no table shows fewer rows per screen without a reason
+- [ ] **Squint test:** shrink the screenshot to a quarter of its size. You can still count the sections and point at the most important one. If it reads as one grey sheet, it is too flat. If it reads as a stack of identical boxes, it is too boxed. Both mean nothing leads
+- [ ] Each section is as easy to find as it was before, and rows have room to breathe
 - [ ] The eye can follow a row from its name to its number. If they are far apart, add a bar or banding, or narrow the table
 - [ ] No label overlaps, clips or wraps badly, at both widths
 - [ ] Images load, sort orders make sense, axis ticks are even
