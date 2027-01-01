@@ -22,6 +22,7 @@ Check first that this doesn't give away something the user charges for.
 - Few sections, each with a job. If removing one loses nothing, remove it
 - Alternating image-and-text rows, icon tiles, stat strips and a dark closing band are the template. Use one only if it is the best way to say that particular thing
 - Plain lists with hairlines for links and tools
+- Neighbouring sections should look different from each other. If the whole page is text on one background, give the ones that matter a surface, a picture or a color
 
 ## Pricing
 

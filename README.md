@@ -45,7 +45,7 @@ Our landing page looks AI-made. Fix it, and check the claims on it.
 1. **Captures "before"** at desktop and phone width
 2. **Audits the content:** traces each number to its source
 3. **Names what's wrong** before choosing a direction
-4. **Redesigns in layers:** space, structure, color, type, then charts and words
+4. **Redesigns in layers:** space, structure, color, type, then charts and words. Data keeps its panels and useful color, so pages stay easy to scan
 5. **Looks at the result** and fixes what it sees, usually two or three rounds
 6. **Shows side-by-sides** and lists every number that changed
 

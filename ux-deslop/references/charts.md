@@ -46,4 +46,11 @@ Label, number, one supporting line, and optionally a small graphic. One metric e
 
 ## Tables
 
-Hairline rows about 44px tall, quiet header in sentence case, first column strong and linked, numbers right-aligned with tabular figures. On phones, drop the bar and least important columns before allowing sideways scroll. Long tables can sit behind a "Show all" control, still in the page.
+Put the table on a panel with a quiet header row, sentence case, on a slightly different surface. Inside it: hairline rows, 32 to 40px tall for data people scan, taller only when a row holds two lines. Faint banding helps past about ten rows. First column strong and linked, numbers right-aligned with tabular figures.
+
+- **Mind the gap.** In a wide table with two or three columns, the number ends up far from its name. Put a bar between them, or make the table narrower.
+- **Show groups.** When several rows belong to one thing, rule between the groups rather than between every row.
+- **Keep what marks a row.** Medal colors, highlights and heat tints are information.
+- **On phones** keep the column the row exists for. Stack or wrap the name before letting that number scroll out of view.
+
+Long tables can sit behind a "Show all" control, still in the page.

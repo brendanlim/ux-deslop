@@ -56,10 +56,12 @@ Sort what you find:
 
 Keep the product's brand color, logo and icon set. If the only candidate is the slop itself (a purple gradient, say), choose one calm accent that suits the subject and say you did. If it has a real design system, apply the rules below through it.
 
-Name what is wrong before choosing anything. The usual signs:
+**First write down what already works, and keep it.** Most pages get some of this right: panels that separate one section from the next, a color per category, a tinted podium, a live indicator, compact rows. Those are how people find things. Removing them along with the clutter is the most common way this job goes wrong: the page looks tidy in a thumbnail and nobody can scan it.
 
-- Everything is a card, with the same radius, border and shadow
-- Color without meaning: tinted stat tiles, gradient washes, a different hue per section
+Then name what is wrong. The usual signs:
+
+- Boxes that group nothing: cards inside cards, a card around each sentence or single number
+- Color without meaning: tinted stat tiles, gradient washes, a hue per section that stands for nothing
 - A pill or uppercase label above each heading; headlines with one phrase in the accent color
 - Rows of three icon tiles that say nothing
 - The same data shown two or three ways (pie, bars and cards)
@@ -71,20 +73,39 @@ Name what is wrong before choosing anything. The usual signs:
 The order matters: color can't rescue bad spacing, and type looks wrong in a broken layout.
 
 1. **Space.** One scale (4, 6, 8, 12, 16, 20, 24, 32, then larger for page sections). Related things sit closer. Edges line up down the page.
-2. **Structure.** Hairlines and space instead of shadows and boxes. One idea per card. Merge views that repeat each other.
-3. **Color.** Grey by default. The accent marks what is being read or clicked. Green and red only mean better and worse, and always come with a sign or word.
+2. **Structure.** Remove boxes that group nothing, and keep the ones that do. Merge views that repeat each other. See "Depth" below.
+3. **Color.** Keep color that tells things apart (categories, medals, status, a section people look for) and drop the rest. Stay near the amount the product already uses unless the user asks for more or less. The accent marks what is being read or clicked. Green and red only mean better and worse, and always come with a sign or word.
 4. **Type.** One family is usually enough. One number leads the page; the rest step down from it. Labels quiet, sentence case. Tabular figures where digits line up in columns.
 5. **Charts and words.** See the reference files. Cut copy that repeats the heading.
+
+### Depth
+
+Flat is not the goal. Scannable is. Use three levels: the page, a panel on it, and a strip or control inside the panel.
+
+- **Data gets a panel.** Tables, charts, forms, settings and groups of stats each sit on a surface visibly different from the page, with a header strip. Hairline rows go inside it. On a dark theme a hairline alone is nearly invisible, so the surface has to do the work.
+- **Prose doesn't.** Marketing copy, intros and short lists can sit on the page.
+- **Never a panel in a panel.** That is the box to remove.
+- **Something leads.** On each screen one thing should be clearly first, by size, surface or color. If everything has the same weight, the page has no starting point.
+- **Keep the density.** People who use a page daily want rows on screen. Don't make tables taller than they were without a reason.
 
 Put shared pieces in a few files (page head, stat, section, table, charts) and have every page use them. Near-identical pages usually mean copied code: merge them, or the next change will miss one.
 
 Old global CSS often overrides a new theme without any error. If a change doesn't show, search the stylesheets for the library's class names before adding `!important`.
+
+### Try it on two pages before all of them
+
+Restyle one data-heavy page and one light page, show the user both, and only then roll out. A shared stylesheet reaches pages you never opened, and the rules that suit a landing page flatten an admin screen. Before finishing, list every page type that loads it (settings, admin, logged-in, customer-facing, error pages) and look at each.
+
+If the user says it is too much or too little, move part of the way. Jumping to the opposite extreme costs another round.
 
 ## 5. Look, then fix
 
 Screenshot the result and read it closely. Expect two or three rounds; the first render is never right. Check:
 
 - [ ] Every item from the inventory is present with the same value, or listed as removed
+- [ ] **Squint test:** shrink the screenshot to a quarter of its size. You can still count the sections and point at the most important one. If it reads as one grey sheet, it is too flat: put surfaces back
+- [ ] Each section is as easy to find as it was before, and no table shows fewer rows per screen without a reason
+- [ ] The eye can follow a row from its name to its number. If they are far apart, add a bar or banding, or narrow the table
 - [ ] No label overlaps, clips or wraps badly, at both widths
 - [ ] Images load, sort orders make sense, axis ticks are even
 - [ ] Empty, loading and error states; very small and very large data
