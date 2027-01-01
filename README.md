@@ -2,31 +2,23 @@
 
 A Claude skill that redesigns AI-looking web pages so they look designed, and checks that what they say is true.
 
-![A dashboard before and after](images/dashboard.png)
+![An analytics page before and after](images/analytics.png)
 
 Most redesigns stop at the surface. But generated pages also tend to contain invented statistics, mislabeled charts and filters that do nothing. Polishing those only makes wrong numbers easier to believe. This skill traces the numbers first, then redesigns.
 
 ## Example
 
-The dashboard above is a small sample app for a made-up bike shop, with made-up orders. Five content problems were planted in it. The skill found all five:
+These are from a real car-market site, with its name changed.
 
-| The page said | What was wrong |
-|---|---|
-| Revenue, last year: $33,017 | The server didn't recognize "Last year" and quietly used 7 days. The real figure is $1,267,472 |
-| Median order | It was an average |
-| ▲ 12.4% from last month | Typed into the page, as were the other three |
-| Satisfaction: 98.7% | Typed into the page, with no data behind it |
-| The chart legend | Used different colors from the bars |
+**Analytics page** (above). Seven tinted cards and a rainbow bar chart became one table. Seven unrelated colors became one scale, from older to newer. The seasonal chart with two y-axes became a table you can read exactly. The full page is about 30% shorter.
 
-Then the redesign: one table replaced a bar chart, a pie and five cards that all showed the same categories, and the page stopped scrolling sideways on a phone.
+**Pricing.** Two cards with different lists became one table you can compare. The mock charts became the real product with real data, and "$12 a month" became what you actually pay.
 
-![The same dashboard on a phone](images/phone.png)
+![A pricing page before and after](images/pricing.png)
 
-Both versions are in [`example/`](example). To try the skill on the "before" one:
+**Report page.** The label printed across the line moved out of the way, the axes got round numbers, and a projection is now drawn as a dashed line.
 
-```bash
-cd example/before && npm start   # http://localhost:4000, no dependencies
-```
+![A report page before and after](images/report.png)
 
 ## Install
 

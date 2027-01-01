@@ -39,7 +39,7 @@ Include the states people use: each tab, a changed filter, an open menu. The scr
 
 If there is no version control, copy the original files aside as well.
 
-Look at every capture. Gated or logged-in sections need capturing too: ask how to reach them rather than skipping them, and never bypass a real login or paywall on a site that isn't the user's.
+Look at every capture. A blank chart is usually a shot taken too early, not the real page; retake it, or your comparison is unfair. Gated or logged-in sections need capturing too: ask how to reach them rather than skipping them, and never bypass a real login or paywall on a site that isn't the user's.
 
 ## 2. Audit the content
 

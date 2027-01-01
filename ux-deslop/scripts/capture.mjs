@@ -14,6 +14,8 @@
  *   --width    viewport width, default 1280 (use 390 for a phone)
  *   --scale    device pixel ratio, default 1.5
  *   --wait-for CSS selector that must appear before the shot
+ *   --init     JavaScript file to run in each page before it loads, for example to
+ *              set a storage key that reveals a section
  *   --block    extra request pattern to block (regular expression)
  *   --timeout  seconds for the whole run, default 120
  *
@@ -61,15 +63,13 @@ const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ].find((path) => path && existsSync(path));
 
+const init = args.init ? readFileSync(args.init, 'utf8') : null;
 const browser = await openBrowser();
 let failed = false;
 
-// Three at a time: quick, without swamping a dev server
-await Promise.all(
-  Array.from({ length: 3 }, async () => {
-    for (let job = jobs.shift(); job; job = jobs.shift()) await capture(...job);
-  })
-);
+// One page at a time. Opening a second tab sends the first to the background, where
+// browsers freeze animations, and charts that draw themselves in come out blank.
+for (const job of jobs) await capture(...job);
 await browser.close();
 clearTimeout(limit);
 process.exit(failed ? 1 : 0);
@@ -94,13 +94,28 @@ async function capture(name, entry) {
     await browser.idle(page);
     for (const step of steps) await perform(page, step);
     if (steps.length) await browser.idle(page);
+    // A full-page shot resizes the page as it is taken, which restarts chart
+    // animations and leaves the charts blank. So grow the window to the page and
+    // shoot without resizing. Elements sized to the window (100vh) are pinned first,
+    // or the page would grow along with it.
+    await new Promise((next) => setTimeout(next, 2000));
+    const tall = await page.evaluate(() => {
+      for (const element of document.querySelectorAll('body, body *')) {
+        const style = getComputedStyle(element);
+        for (const property of ['minHeight', 'height']) {
+          if (Math.abs(parseFloat(style[property]) - window.innerHeight) < 1) element.style[property] = `${window.innerHeight}px`;
+        }
+      }
+      return document.documentElement.scrollHeight;
+    });
+    await browser.resize(page, tall);
     // Load lazy images, then give entrance animations time to finish
     await page.evaluate(async () => {
       const images = [...document.images];
       images.forEach((image) => (image.loading = 'eager'));
       const settled = Promise.all(images.map((image) => image.decode().catch(() => {})));
       await Promise.race([settled, new Promise((done) => setTimeout(done, 5000))]);
-      await new Promise((done) => setTimeout(done, 1000));
+      await new Promise((done) => setTimeout(done, 2000));
     });
 
     const { height, overflow, text, broken } = await page.evaluate(() => ({
@@ -109,7 +124,7 @@ async function capture(name, entry) {
       text: document.body.innerText,
       broken: [...document.images].filter((image) => image.complete && !image.naturalWidth && image.currentSrc).length,
     }));
-    await page.screenshot({ path: join(args.out, `${name}.png`), fullPage: true });
+    await page.screenshot({ path: join(args.out, `${name}.png`), fullPage: false });
     writeFileSync(join(args.out, `${name}.txt`), text);
 
     if (overflow > 0) problems.push(`scrolls sideways by ${overflow}px`);
@@ -159,9 +174,11 @@ async function openBrowser() {
   if (playwright?.chromium) {
     const instance = await playwright.chromium.launch(CHROME ? { executablePath: CHROME } : {});
     const context = await instance.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: scale });
+    if (init) await context.addInitScript({ content: init });
     await context.route((url) => blocked(url.href), (route) => route.abort());
     return {
       newPage: () => context.newPage(),
+      resize: (page, height) => page.setViewportSize({ width, height }),
       idle: (page) => page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {}),
       close: () => instance.close(),
     };
@@ -174,10 +191,12 @@ async function openBrowser() {
       newPage: async () => {
         const page = await instance.newPage();
         await page.setViewport({ width, height: 900, deviceScaleFactor: scale });
+        if (init) await page.evaluateOnNewDocument(init);
         await page.setRequestInterception(true);
         page.on('request', (request) => (blocked(request.url()) ? request.abort() : request.continue()));
         return page;
       },
+      resize: (page, height) => page.setViewport({ width, height, deviceScaleFactor: scale }),
       idle: (page) => page.waitForNetworkIdle({ idleTime: 400, timeout: 8000 }).catch(() => {}),
       close: () => instance.close(),
     };
